@@ -12,7 +12,7 @@
 
 ## 🚀 Live Demo
 
-**🔗 Live Website:** https://mdsoho.github.io/BriefReady/
+**🔗 Live Website:** https://mdsohanmidya98.github.io /BriefReady/ **
 
 ---
 
