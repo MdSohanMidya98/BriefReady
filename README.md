@@ -12,8 +12,7 @@
 
 ## 🚀 Live Demo
 
-**🔗 Live Website:** https://mdsohanmidya98.github.io/BriefReady/
-
+**🔗 Live Website:** https://logo-dashboard-website.netlify.app
 ---
 
 ## ❌ The Problem
