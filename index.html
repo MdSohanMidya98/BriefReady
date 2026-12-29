@@ -1521,16 +1521,45 @@ Deliver a production-ready ${projectType.toLowerCase()} solution aligned with cl
         }
       }
 
-      authForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const email = document.getElementById('auth-email-input').value.trim();
-        const rawName = document.getElementById('auth-name-input').value.trim();
-        const name = rawName || email.split('@')[0].replace(/[._]/g, ' ');
-        localStorage.setItem('briefready_user', JSON.stringify({ name, email }));
-        authModal.hidden = true;
-        updateAuthUI();
-        showToast(`Signed in as ${name}`);
-      });
+  authForm.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const email = document.getElementById('auth-email-input').value.trim();
+  const password = document.getElementById('auth-password-input').value;
+  const rawName = document.getElementById('auth-name-input').value.trim();
+  const isSignup = !document.getElementById('auth-name-field').hidden;
+
+  try {
+    const auth = firebase.auth();
+    let result;
+
+    if (isSignup) {
+      result = await auth.createUserWithEmailAndPassword(email, password);
+
+      if (rawName) {
+        await result.user.updateProfile({
+          displayName: rawName
+        });
+      }
+    } else {
+      result = await auth.signInWithEmailAndPassword(email, password);
+    }
+
+    const name = result.user.displayName || email.split('@')[0];
+
+    localStorage.setItem('briefready_user', JSON.stringify({
+      name: name,
+      email: email
+    }));
+
+    authModal.hidden = true;
+    updateAuthUI();
+    showToast(`Welcome ${name}!`);
+
+  } catch (error) {
+    showToast(error.message);
+  }
+});
 
       function handleLogout() {
         localStorage.removeItem('briefready_user');
